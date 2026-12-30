@@ -11,7 +11,7 @@ from .graph_intel import analyze_graph
 from .models import detect_type
 
 TOOLS = [
-    {"name": "osint_list_cases", "description": "Lista los casos en OsintHunter", "inputSchema": {"type": "object", "properties": {}}},
+    {"name": "osint_list_cases", "description": "Lista los casos en Openint", "inputSchema": {"type": "object", "properties": {}}},
     {"name": "osint_create_case", "description": "Crea un nuevo caso", "inputSchema": {"type": "object", "properties": {"name": {"type": "string"}}, "required": ["name"]}},
     {"name": "osint_scan", "description": "Escanea una entidad en un caso", "inputSchema": {"type": "object", "properties": {"case_id": {"type": "integer"}, "value": {"type": "string"}, "depth": {"type": "integer"}, "preset": {"type": "string"}}, "required": ["case_id", "value"]}},
     {"name": "osint_get_graph", "description": "Obtiene entidades y aristas de un caso", "inputSchema": {"type": "object", "properties": {"case_id": {"type": "integer"}}, "required": ["case_id"]}},
@@ -66,7 +66,7 @@ def handle_request(req: dict[str, Any]) -> dict[str, Any] | None:
             "result": {
                 "protocolVersion": "2024-11-05",
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "osinthunter", "version": "2.0.0"},
+                "serverInfo": {"name": "openint", "version": "2.0.0"},
             },
         }
     if method == "tools/list":

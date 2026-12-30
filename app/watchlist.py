@@ -22,8 +22,8 @@ async def _send_alerts(case_id: int, summary: str) -> None:
             ps = (
                 "[Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] | Out-Null;"
                 "$t = [Windows.UI.Notifications.ToastNotificationManager]::GetTemplateContent(0);"
-                f"$t.GetElementsByTagName('text').Item(0).AppendChild($t.CreateTextNode('OsintHunter Watchlist #{case_id}: {summary[:120]}')) | Out-Null;"
-                "[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier('OsintHunter').Show($t)"
+                f"$t.GetElementsByTagName('text').Item(0).AppendChild($t.CreateTextNode('Openint Watchlist #{case_id}: {summary[:120]}')) | Out-Null;"
+                "[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier('Openint').Show($t)"
             )
             subprocess.Popen(["powershell", "-NoProfile", "-Command", ps], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         except Exception:
@@ -33,7 +33,7 @@ async def _send_alerts(case_id: int, summary: str) -> None:
     if discord_url:
         try:
             async with httpx.AsyncClient(timeout=10.0) as c:
-                await c.post(discord_url, json={"content": f"**OsintHunter Watchlist #{case_id}**\n{summary}"})
+                await c.post(discord_url, json={"content": f"**Openint Watchlist #{case_id}**\n{summary}"})
         except Exception:
             pass
 
@@ -44,7 +44,7 @@ async def _send_alerts(case_id: int, summary: str) -> None:
             async with httpx.AsyncClient(timeout=10.0) as c:
                 await c.post(
                     f"https://api.telegram.org/bot{tg_tok}/sendMessage",
-                    json={"chat_id": tg_chat, "text": f"OsintHunter Watchlist #{case_id}: {summary}"},
+                    json={"chat_id": tg_chat, "text": f"Openint Watchlist #{case_id}: {summary}"},
                 )
         except Exception:
             pass

@@ -41,7 +41,7 @@ async def _run_scan(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="osinthunter", description="OsintHunter v2.0 CLI")
+    parser = argparse.ArgumentParser(prog="openint", description="Openint v2.0 CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_scan = sub.add_parser("scan", help="Escanea un objetivo")

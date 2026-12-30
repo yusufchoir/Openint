@@ -307,7 +307,7 @@ const I18N_EN = {
     "Caso": "Case",
     "Revisa el informe y guárdalo como PDF desde el diálogo de impresión.": "Review the report and save it as PDF from the print dialog.",
     "Guardar como PDF / Imprimir": "Save as PDF / Print",
-    "OSINT HUNTER · INFORME": "OSINT HUNTER · REPORT",
+    "OPENINT · INFORME": "OPENINT · REPORT",
     "Investigado:": "Investigated:",
     "investigado": "investigated",
     "{} entidades": "{} entities",
@@ -326,8 +326,8 @@ const I18N_EN = {
     "Grafo del caso": "Case graph",
     "Descartadas por el analista": "Discarded by the analyst",
     "y {} más.": "and {} more.",
-    "Informe generado con OsintHunter a partir de fuentes abiertas. La confianza de cada cuenta es una estimación automática; las marcadas «Confirmada» fueron verificadas por el analista.":
-      "Report generated with OsintHunter from open sources. Each account's confidence is an automatic estimate; those marked “Confirmed” were verified by the analyst.",
+    "Informe generado con Openint a partir de fuentes abiertas. La confianza de cada cuenta es una estimación automática; las marcadas «Confirmada» fueron verificadas por el analista.":
+      "Report generated with Openint from open sources. Each account's confidence is an automatic estimate; those marked “Confirmed” were verified by the analyst.",
     "Informe descargado: ábrelo y pulsa «Guardar como PDF / Imprimir»": "Report downloaded: open it and press “Save as PDF / Print”",
     "El navegador bloqueó la ventana del informe: permite las ventanas emergentes": "The browser blocked the report window: allow pop-ups",
     "Personas": "People",
@@ -881,15 +881,15 @@ const I18N_EN = {
     "Cronología vacía": "Empty timeline",
     "Investiga un usuario, email o dominio para extraer automáticamente fechas de registro, commits, certificados, capturas de Wayback y brechas.":
       "Investigate a username, email or domain to automatically extract registration dates, commits, certificates, Wayback captures and breaches.",
-    "Bienvenido a OsintHunter": "Welcome to OsintHunter",
+    "Bienvenido a Openint": "Welcome to Openint",
     "Investigación OSINT de escritorio 100 % local. Correlaciona alias, emails, teléfonos, nombres, RUT, patentes, dominios, IPs y carteras cripto en un grafo interactivo con confianza explicable.":
       "100% local desktop OSINT investigation. Correlate aliases, emails, phones, names, RUT, license plates, domains, IPs and crypto wallets in an interactive graph with explainable confidence.",
     "Prueba con un ejemplo o escribe tu objetivo a la izquierda:": "Try an example or type your target on the left:",
     "Empezar investigación": "Start investigation",
     "Importar caso JSON": "Import JSON case",
     "Uso responsable:": "Responsible use:",
-    "OsintHunter consulta únicamente fuentes públicas abiertas desde tu propio equipo. Úsalo con fines legítimos (auditoría propia, seguridad autorizada, periodismo o investigación académica).":
-      "OsintHunter queries only public open sources from your own computer. Use it for legitimate purposes (self-audit, authorized security, journalism or academic research).",
+    "Openint consulta únicamente fuentes públicas abiertas desde tu propio equipo. Úsalo con fines legítimos (auditoría propia, seguridad autorizada, periodismo o investigación académica).":
+      "Openint queries only public open sources from your own computer. Use it for legitimate purposes (self-audit, authorized security, journalism or academic research).",
     "Haz clic en un nodo para ver sus datos, doble clic para investigarlo, y pulsa": "Click a node to see its data, double-click to investigate it, and press",
     "para abrir la paleta de comandos.": "to open the command palette.",
     "Nueva búsqueda (/)": "New search (/)",

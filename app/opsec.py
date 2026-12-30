@@ -136,7 +136,7 @@ def encrypt_case_vault(case_id: int, password: str) -> tuple[bytes, str]:
     nonce = os.urandom(12)
     iterations = 310_000
     key = _derive_key(password, salt, iterations)
-    ct = AESGCM(key).encrypt(nonce, plain, b"OsintHunterVaultV1")
+    ct = AESGCM(key).encrypt(nonce, plain, b"OpenintVaultV1")
 
     envelope = {
         "magic": "OHV1",
@@ -167,9 +167,12 @@ def decrypt_case_vault(raw_bytes: bytes, password: str) -> dict[str, Any]:
 
     key = _derive_key(password, salt, iterations)
     try:
-        plain = AESGCM(key).decrypt(nonce, ct, b"OsintHunterVaultV1")
-    except Exception as exc:
-        raise ValueError("Contraseña incorrecta o archivo manipulado (falló verificación AES-GCM).") from exc
+        plain = AESGCM(key).decrypt(nonce, ct, b"OpenintVaultV1")
+    except Exception:
+        try:
+            plain = AESGCM(key).decrypt(nonce, ct, b"OsintHunterVaultV1")
+        except Exception as exc:
+            raise ValueError("Contraseña incorrecta o archivo manipulado (falló verificación AES-GCM).") from exc
 
     data = json.loads(zlib.decompress(plain).decode("utf-8"))
     src_case = data["case"]

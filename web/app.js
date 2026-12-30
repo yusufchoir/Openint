@@ -299,7 +299,7 @@ function renderEmptyState() {
     box.innerHTML = `
       <div class="empty-box">
         <img class="empty-logo" src="favicon.svg" alt="">
-        <h2>Bienvenido a OsintHunter</h2>
+        <h2>Bienvenido a Openint</h2>
         <p>Investigación OSINT de escritorio 100 % local. Correlaciona alias, emails, teléfonos, nombres, RUT, patentes, dominios, IPs y carteras cripto en un grafo interactivo con confianza explicable.</p>
         <div class="small muted">Prueba con un ejemplo o escribe tu objetivo a la izquierda:</div>
         <div class="example-chips">
@@ -312,7 +312,7 @@ function renderEmptyState() {
           <button type="button" class="ghost small" data-empty-act="import-case">Importar caso JSON</button>
         </div>
         <div class="welcome-notice">
-          <b>Uso responsable:</b> OsintHunter consulta únicamente fuentes públicas abiertas desde tu propio equipo. Úsalo con fines legítimos (auditoría propia, seguridad autorizada, periodismo o investigación académica).
+          <b>Uso responsable:</b> Openint consulta únicamente fuentes públicas abiertas desde tu propio equipo. Úsalo con fines legítimos (auditoría propia, seguridad autorizada, periodismo o investigación académica).
         </div>
       </div>`;
   } else {
@@ -2014,7 +2014,7 @@ function buildReport() {
 </style></head><body>
 <div class="toolbar"><span>Revisa el informe y guárdalo como PDF desde el diálogo de impresión.</span><button onclick="window.print()">Guardar como PDF / Imprimir</button></div>
 <div class="page">
-<header><div><div class="brand">OSINT HUNTER · INFORME</div><h1>${esc(kase?.name || "Caso")}</h1>
+<header><div><div class="brand">OPENINT · INFORME</div><h1>${esc(kase?.name || "Caso")}</h1>
   <div class="muted">Investigado: ${roots.map((r) => `<b>${esc(r.label)}</b> (${esc(I18N.tr(typeInfo(r.type).label))})`).join(", ") || "—"}</div></div>
   <div class="muted small" style="text-align:right">${esc(now.toLocaleDateString(I18N.locale, { dateStyle: "long" }))}<br>${esc(now.toLocaleTimeString(I18N.locale, { timeStyle: "short" }))}<br>${ents.length} entidades</div></header>
 
@@ -2035,7 +2035,7 @@ ${img ? `<h2 style="break-before: page">Grafo del caso</h2><img class="graph" sr
 
 ${discarded.length ? `<h2>Descartadas por el analista <span class="muted">(${discarded.length})</span></h2><p class="small muted">${discarded.map((d) => esc(d.label)).join(" · ")}</p>` : ""}
 <h2>Fuentes consultadas</h2><p class="small muted">${sources.map(esc).join(" · ") || "—"}</p>
-<p class="small muted">Informe generado con OsintHunter a partir de fuentes abiertas. La confianza de cada cuenta es una estimación automática; las marcadas «Confirmada» fueron verificadas por el analista.</p>
+<p class="small muted">Informe generado con Openint a partir de fuentes abiertas. La confianza de cada cuenta es una estimación automática; las marcadas «Confirmada» fueron verificadas por el analista.</p>
 </div></body></html>`;
 }
 

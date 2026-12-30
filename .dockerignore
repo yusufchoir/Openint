@@ -1,0 +1,17 @@
+.git
+.gitignore
+.venv
+venv
+data
+build
+dist
+tests
+docs
+tools
+__pycache__
+*.pyc
+*.pyo
+*.spec
+*.bat
+README*.md
+.DS_Store

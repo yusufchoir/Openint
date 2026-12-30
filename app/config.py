@@ -28,7 +28,7 @@ def _data_dir() -> Path:
     env_dir = os.environ.get("OSINT_DATA_DIR")
     candidates = [Path(env_dir)] if env_dir else [
         ROOT / "data",
-        Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "OsintHunter" / "data",
+        Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "Openint" / "data",
     ]
     for d in candidates:
         try:
@@ -45,7 +45,7 @@ def _data_dir() -> Path:
 DATA_DIR = _data_dir()
 
 SETTINGS_FILE = DATA_DIR / "settings.json"
-KEYRING_SERVICE = os.environ.get("OSINT_KEYRING_SERVICE", "OsintHunter")
+KEYRING_SERVICE = os.environ.get("OSINT_KEYRING_SERVICE", "Openint")
 
 # clave -> (nombre visible, dónde conseguirla)
 API_KEYS: dict[str, tuple[str, str]] = {
@@ -122,7 +122,7 @@ def _dpapi_encrypt(plaintext: str) -> str | None:
             ctypes.c_void_p, ctypes.c_void_p, wintypes.DWORD, ctypes.POINTER(_DATA_BLOB),
         ]
         crypt32.CryptProtectData.restype = wintypes.BOOL
-        if not crypt32.CryptProtectData(ctypes.byref(blob_in), "OsintHunter", None, None, None, 0x01, ctypes.byref(blob_out)):
+        if not crypt32.CryptProtectData(ctypes.byref(blob_in), "Openint", None, None, None, 0x01, ctypes.byref(blob_out)):
             return None
         try:
             enc = ctypes.string_at(blob_out.pbData, blob_out.cbData)

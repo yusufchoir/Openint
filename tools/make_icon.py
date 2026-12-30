@@ -1,9 +1,9 @@
-"""Genera build/osinthunter.ico (una mira naranja sobre fondo negro) para el ejecutable."""
+"""Genera build/openint.ico (una mira naranja sobre fondo negro) para el ejecutable."""
 from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-out = Path(__file__).resolve().parent.parent / "build" / "osinthunter.ico"
+out = Path(__file__).resolve().parent.parent / "build" / "openint.ico"
 out.parent.mkdir(exist_ok=True)
 
 ORANGE = (255, 122, 26, 255)

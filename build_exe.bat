@@ -12,10 +12,10 @@ echo Instalando dependencias y PyInstaller...
 
 ".venv\Scripts\python.exe" tools\make_icon.py || goto :error
 
-echo Generando OsintHunter.exe (tarda un par de minutos)...
+echo Generando Openint.exe (tarda un par de minutos)...
 ".venv\Scripts\python.exe" -m PyInstaller --noconfirm --clean --onefile --console ^
-  --name OsintHunter ^
-  --icon build\osinthunter.ico ^
+  --name Openint ^
+  --icon build\openint.ico ^
   --add-data "web;web" ^
   --add-data "app\resources;app\resources" ^
   --add-data "plugins;plugins" ^
@@ -33,10 +33,10 @@ echo Generando OsintHunter.exe (tarda un par de minutos)...
   --hidden-import keyring.backends.Windows ^
   --copy-metadata keyring ^
   --collect-submodules app ^
-  osinthunter.py || goto :error
+  openint.py || goto :error
 
 echo.
-echo Listo: dist\OsintHunter.exe
+echo Listo: dist\Openint.exe
 echo Puedes copiarlo a cualquier carpeta; guardara sus datos en una carpeta "data" a su lado.
 pause
 exit /b 0

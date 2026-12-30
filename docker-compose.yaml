@@ -1,0 +1,40 @@
+services:
+  openint:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        INSTALL_LOCAL_AI: ${INSTALL_LOCAL_AI:-false}
+    restart: unless-stopped
+    expose:
+      - "${PORT:-8787}"
+    # Untuk menjalankan di laptop lokal tanpa Coolify, buka komentar di bawah:
+    # ports:
+    #   - "${PORT:-8787}:${PORT:-8787}"
+    environment:
+      OSINT_DATA_DIR: /app/data
+      OSINT_DISABLE_KEYRING: "1"
+      OSINT_ALLOWED_HOSTS: ${OSINT_ALLOWED_HOSTS:-*}
+      PORT: ${PORT:-8787}
+    volumes:
+      - openint_data:/app/data
+      - ./plugins:/app/plugins
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:$${PORT:-8787}/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  # Sidecar opsional untuk AI lokal (aktifkan dengan env COMPOSE_PROFILES=ai)
+  # Lalu di Settings Openint isi AI Base URL: http://ollama:11434/v1
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ai"]
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+
+volumes:
+  openint_data:
+  ollama_data:

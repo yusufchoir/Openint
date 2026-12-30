@@ -117,7 +117,7 @@ class Geocode(Module):
                 st, d = await ctx.get_json(
                     "https://nominatim.openstreetmap.org/search",
                     params={"q": q, "format": "json", "limit": 1, "accept-language": "es"},
-                    headers={"User-Agent": "OsintHunter/1.0 (herramienta OSINT local)"},
+                    headers={"User-Agent": "Openint/1.0 (herramienta OSINT local)"},
                 )
                 _geo_last = time.time()
             if st != 200 or not isinstance(d, list):

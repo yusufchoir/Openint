@@ -6,7 +6,7 @@ from typing import Any
 
 import httpx
 
-USER_AGENT = "OsintHunter/2.0 (GEOINT local research tool)"
+USER_AGENT = "Openint/2.0 (GEOINT local research tool)"
 
 # Mapeo amigable de pistas visuales (ES/EN) a filtros Overpass OSM
 OSM_CLUE_MAP: dict[str, str] = {

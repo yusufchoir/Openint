@@ -1,4 +1,4 @@
-/* OsintHunter v2.0 - Calm Anti-Cockpit Navigation & Panels */
+/* Openint v2.0 - Calm Anti-Cockpit Navigation & Panels */
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));

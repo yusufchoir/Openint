@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.svg" alt="OsintHunter 2.0" width="100%">
+<img src="docs/banner.svg" alt="Openint 2.0" width="100%">
 
 <br>
 
@@ -8,8 +8,6 @@
 
 <br>
 
-[![Release](https://img.shields.io/github/v/release/letox4/OsintHunter?style=for-the-badge&color=ff6e14&labelColor=0b0a0e&logo=github)](https://github.com/letox4/OsintHunter/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/letox4/OsintHunter/total?style=for-the-badge&color=ff6e14&labelColor=0b0a0e&logo=windows)](https://github.com/letox4/OsintHunter/releases)
 [![Python](https://img.shields.io/badge/Python-3.11+-ff6e14?style=for-the-badge&color=ff6e14&labelColor=0b0a0e&logo=python&logoColor=ffd08a)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-ff6e14?style=for-the-badge&labelColor=0b0a0e)](LICENSE)
 
@@ -29,8 +27,8 @@
 <br>
 
 <div align="center">
-<img src="docs/screenshots/v2/01_grafo_v2.png" alt="OsintHunter 2.0 調査グラフ" width="100%">
-<sub><i>OsintHunter v2.0 のライブ調査グラフ。すべてのスクリーンショットは架空の人物と <code>.example</code> ドメインを使用しています。</i></sub>
+<img src="docs/screenshots/v2/01_grafo_v2.png" alt="Openint 2.0 調査グラフ" width="100%">
+<sub><i>Openint v2.0 のライブ調査グラフ。すべてのスクリーンショットは架空の人物と <code>.example</code> ドメインを使用しています。</i></sub>
 </div>
 
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
@@ -46,8 +44,7 @@
 ## クイックスタート
 
 ```bash
-git clone https://github.com/letox4/OsintHunter.git
-cd OsintHunter
+cd Openint
 start.bat            # Windows
 # Linux / macOS:
 python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt && python -m app
@@ -61,6 +58,6 @@ python3 -m venv .venv && source .venv/bin/activate && pip install -r requirement
 ## 責任ある利用
 
 > [!WARNING]
-> OsintHunter は**公開情報源のみ**を参照し、提供されたファイルのローカル・フォレンジック分析を行います。正当なサイバーセキュリティ、不正調査、報道検証、自身のデジタルフットプリント監査のために使用してください。嫌がらせやプライバシー侵害には使用しないでください。
+> Openint は**公開情報源のみ**を参照し、提供されたファイルのローカル・フォレンジック分析を行います。正当なサイバーセキュリティ、不正調査、報道検証、自身のデジタルフットプリント監査のために使用してください。嫌がらせやプライバシー侵害には使用しないでください。
 
-<div align="center"><sub>MIT © 2026 letox4</sub></div>
+<div align="center"><sub>MIT © 2026 letox4 · 2026 Choir</sub></div>

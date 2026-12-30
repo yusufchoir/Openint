@@ -109,7 +109,7 @@
 
   <!-- Main Wordmark & Editorial Subtitle -->
   <text x="246" y="172" font-family="Bahnschrift, Segoe UI, Helvetica, Arial, sans-serif" font-size="78" font-weight="800" letter-spacing="1.5">
-    <tspan fill="url(#ivory)">OSINT</tspan><tspan fill="url(#amber)">HUNTER</tspan>
+    <tspan fill="url(#ivory)">OPEN</tspan><tspan fill="url(#amber)">INT</tspan>
   </text>
   <text x="249" y="216" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" fill="#e8dfd6">
     Desktop OSINT, Digital Forensics, GEOINT &amp; Intelligence Graph
@@ -136,6 +136,6 @@
     100% LOCAL SQLITE + DUCKDB  ·  AES-256-GCM VAULT  ·  OLLAMA AI + OCR  ·  MCP SERVER &amp; CLI
   </text>
   <text x="1224" y="328" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="12" fill="#ff9436">
-    github.com/letox4/OsintHunter
+    Openint 2.0 · Local Intelligence
   </text>
 </svg>

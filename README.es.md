@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner-es.svg" alt="OsintHunter 2.0" width="100%">
+<img src="docs/banner-es.svg" alt="Openint 2.0" width="100%">
 
 <br>
 
@@ -8,8 +8,6 @@
 
 <br>
 
-[![Release](https://img.shields.io/github/v/release/letox4/OsintHunter?style=for-the-badge&color=ff6e14&labelColor=0b0a0e&logo=github)](https://github.com/letox4/OsintHunter/releases/latest)
-[![Descargas](https://img.shields.io/github/downloads/letox4/OsintHunter/total?style=for-the-badge&color=ff6e14&labelColor=0b0a0e&logo=windows)](https://github.com/letox4/OsintHunter/releases)
 [![Python](https://img.shields.io/badge/Python-3.11+-ff6e14?style=for-the-badge&color=ff6e14&labelColor=0b0a0e&logo=python&logoColor=ffd08a)](https://www.python.org/)
 [![Licencia](https://img.shields.io/badge/Licencia-MIT-ff6e14?style=for-the-badge&labelColor=0b0a0e)](LICENSE)
 
@@ -25,7 +23,6 @@
 
 **Plataforma local de inteligencia de escritorio** que reúne **OSINT en +3.000 fuentes**, **Forense de Imágenes y Documentos**, **GEOINT y cronolocalización**, **análisis financiero FININT**, **matrices ACH de la CIA** y **grafos con Cadenas de Prueba** — corriendo 100 % en tu equipo y con **$0 en APIs de pago**.
 
-[**Descargar .exe**](https://github.com/letox4/OsintHunter/releases/latest) ·
 [**Inicio rápido**](#-inicio-rápido) ·
 [**Capturas v2.0**](#-capturas-v20) ·
 [**Módulos**](#-módulos-y-capacidades) ·
@@ -36,15 +33,15 @@
 <br>
 
 <div align="center">
-<img src="docs/screenshots/v2/01_grafo_v2.png" alt="Grafo de investigación OsintHunter 2.0" width="100%">
-<sub><i>Grafo en vivo de OsintHunter v2.0 con puntuación de confianza y señales explicables. Todas las capturas usan personas <b>100 % ficticias</b> y dominios <code>.example</code>.</i></sub>
+<img src="docs/screenshots/v2/01_grafo_v2.png" alt="Grafo de investigación Openint 2.0" width="100%">
+<sub><i>Grafo en vivo de Openint v2.0 con puntuación de confianza y señales explicables. Todas las capturas usan personas <b>100 % ficticias</b> y dominios <code>.example</code>.</i></sub>
 </div>
 
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 
-## Qué hace distinta a OsintHunter 2.0
+## Qué hace distinta a Openint 2.0
 
-La mayoría de scripts OSINT escupen enlaces sueltos sin decirte si es la persona real o un homónimo. **OsintHunter 2.0** convierte un solo dato en una estación de investigación y análisis forense auditable:
+La mayoría de scripts OSINT escupen enlaces sueltos sin decirte si es la persona real o un homónimo. **Openint 2.0** convierte un solo dato en una estación de investigación y análisis forense auditable:
 
 | Pilar | Qué hace en la práctica |
 |---|---|
@@ -98,7 +95,7 @@ La mayoría de scripts OSINT escupen enlaces sueltos sin decirte si es la person
 
 ### Opción 1 · Ejecutable (Windows)
 
-1. Descarga **`OsintHunter.exe`** desde [Releases](https://github.com/letox4/OsintHunter/releases/latest).
+1. Descarga **`Openint.exe`** (o genéralo tú mismo con `build_exe.bat`).
 2. Ponlo en cualquier carpeta y ábrelo — se abrirá tu navegador en `http://127.0.0.1:8787`.
 3. Crea un caso, escribe un objetivo (o pega una foto/archivo con `Ctrl+V`) y pulsa **Investigar objetivo**.
 
@@ -108,8 +105,7 @@ La mayoría de scripts OSINT escupen enlaces sueltos sin decirte si es la person
 ### Opción 2 · Desde el código (recomendado para v2.0 + IA local)
 
 ```bash
-git clone https://github.com/letox4/OsintHunter.git
-cd OsintHunter
+cd Openint
 start.bat            # Windows: crea .venv, instala dependencias y arranca
 ```
 
@@ -131,7 +127,7 @@ python -m playwright install chromium
 ### Generar tu propio `.exe`
 
 ```bash
-build_exe.bat        # genera dist\OsintHunter.exe
+build_exe.bat        # genera dist\Openint.exe
 ```
 
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
@@ -157,7 +153,7 @@ build_exe.bat        # genera dist\OsintHunter.exe
 
 ## CLI y Servidor MCP
 
-Automatiza escaneos desde consola o conecta OsintHunter a tus agentes de IA mediante **Model Context Protocol (MCP)**:
+Automatiza escaneos desde consola o conecta Openint a tus agentes de IA mediante **Model Context Protocol (MCP)**:
 
 ```bash
 # CLI: escanear, buscar entre casos, exportar o consultar datasets DuckDB
@@ -171,7 +167,7 @@ python -m app.mcp_server
 
 ## Claves de API opcionales
 
-OsintHunter **funciona completamente sin ninguna clave**. Si añades claves opcionales en *Ajustes*, se habilitan fuentes adicionales:
+Openint **funciona completamente sin ninguna clave**. Si añades claves opcionales en *Ajustes*, se habilitan fuentes adicionales:
 
 <details>
 <summary>Ver las 13 integraciones opcionales</summary>
@@ -199,7 +195,7 @@ OsintHunter **funciona completamente sin ninguna clave**. Si añades claves opci
 ## Uso responsable
 
 > [!WARNING]
-> OsintHunter consulta **únicamente fuentes públicas abiertas** y realiza **análisis forense local sobre archivos que tú aportas**. Está pensado para ciberseguridad defensiva, prevención de fraude, periodismo de verificación, peritaje, búsqueda de personas desaparecidas y auditar tu propia huella digital.
+> Openint consulta **únicamente fuentes públicas abiertas** y realiza **análisis forense local sobre archivos que tú aportas**. Está pensado para ciberseguridad defensiva, prevención de fraude, periodismo de verificación, peritaje, búsqueda de personas desaparecidas y auditar tu propia huella digital.
 > **No lo uses para acosar, acechar ni vulnerar la privacidad de nadie.** Respeta las leyes de protección de datos y términos de cada servicio. El autor no se hace responsable del mal uso.
 
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
@@ -210,6 +206,6 @@ OsintHunter **funciona completamente sin ninguna clave**. Si añades claves opci
 
 Si te sirve, deja una ⭐ en GitHub. Ayuda muchísimo.
 
-<sub>MIT © 2026 letox4</sub>
+<sub>MIT © 2026 letox4 · 2026 Choir</sub>
 
 </div>

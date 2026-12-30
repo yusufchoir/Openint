@@ -1,4 +1,5 @@
 import json
+import os
 import secrets
 import time
 from contextlib import asynccontextmanager
@@ -50,8 +51,10 @@ async def lifespan(_app: FastAPI):
     await engine.stop()
 
 
-app = FastAPI(title="OsintHunter", version=__version__, lifespan=lifespan)
-app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"], www_redirect=False)
+app = FastAPI(title="Openint", version=__version__, lifespan=lifespan)
+_raw_hosts = os.environ.get("OSINT_ALLOWED_HOSTS", "").strip()
+ALLOWED_HOSTS = [h.strip() for h in _raw_hosts.split(",") if h.strip()] if _raw_hosts else ["127.0.0.1", "localhost"]
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=ALLOWED_HOSTS, www_redirect=False)
 
 
 class CaseIn(BaseModel):
@@ -119,6 +122,11 @@ def _case(case_id: int) -> dict:
     if not c:
         raise HTTPException(404, "Caso no encontrado")
     return c
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
 
 
 @app.get("/api/meta")
