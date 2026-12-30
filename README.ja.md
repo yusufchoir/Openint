@@ -8,17 +8,17 @@
 
 <br>
 
-[![Python](https://img.shields.io/badge/Python-3.11+-ff6e14?style=for-the-badge&color=ff6e14&labelColor=0b0a0e&logo=python&logoColor=ffd08a)](https://www.python.org/)
-[![License](https://img.shields.io/badge/License-MIT-ff6e14?style=for-the-badge&labelColor=0b0a0e)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.11+-00b4ff?style=for-the-badge&color=00b4ff&labelColor=060a12&logo=python&logoColor=bae6fd)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-MIT-00b4ff?style=for-the-badge&labelColor=060a12)](LICENSE)
 
-[![Modules](https://img.shields.io/badge/modules-62+-ffa14e?style=flat-square&labelColor=16141a)](#-主な機能)
-[![Sites](https://img.shields.io/badge/username_sites-3,000+-ffa14e?style=flat-square&labelColor=16141a)](#-主な機能)
-[![Cost](https://img.shields.io/badge/paid_APIs-$0-34d399?style=flat-square&labelColor=16141a)](#)
-[![Local](https://img.shields.io/badge/100%25-local-34d399?style=flat-square&labelColor=16141a)](#-セキュリティとプライバシー)
+[![Modules](https://img.shields.io/badge/modules-62+-38d9ff?style=flat-square&labelColor=0b111d)](#-主な機能)
+[![Sites](https://img.shields.io/badge/username_sites-3,000+-38d9ff?style=flat-square&labelColor=0b111d)](#-主な機能)
+[![Cost](https://img.shields.io/badge/paid_APIs-$0-34d399?style=flat-square&labelColor=0b111d)](#)
+[![Local](https://img.shields.io/badge/100%25-local-34d399?style=flat-square&labelColor=0b111d)](#-セキュリティとプライバシー)
 
 <br>
 
-### ${\color{#ffa14e}\textsf{探す。検証する。証明する。}}$
+### ${\color{#38d9ff}\textsf{探す。検証する。証明する。}}$
 
 **3,000 以上の OSINT ソース**、**画像・文書フォレンジック**、**GEOINT（太陽位置・OSM 三角測量）**、**FININT フロー分析**、**CIA ACH マトリクス**を 1 つに統合した、**完全ローカル・有料 API 不要（$0）**のデスクトップ調査ワークベンチです。
 

@@ -8,18 +8,18 @@
 
 <br>
 
-[![Python](https://img.shields.io/badge/Python-3.11+-ff6e14?style=for-the-badge&color=ff6e14&labelColor=0b0a0e&logo=python&logoColor=ffd08a)](https://www.python.org/)
-[![Licencia](https://img.shields.io/badge/Licencia-MIT-ff6e14?style=for-the-badge&labelColor=0b0a0e)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.11+-00b4ff?style=for-the-badge&color=00b4ff&labelColor=060a12&logo=python&logoColor=bae6fd)](https://www.python.org/)
+[![Licencia](https://img.shields.io/badge/Licencia-MIT-00b4ff?style=for-the-badge&labelColor=060a12)](LICENSE)
 
-[![Módulos](https://img.shields.io/badge/m%C3%B3dulos-62+-ffa14e?style=flat-square&labelColor=16141a)](#-m%C3%B3dulos-y-capacidades)
-[![Sitios](https://img.shields.io/badge/sitios_por_usuario-3.000+-ffa14e?style=flat-square&labelColor=16141a)](#-m%C3%B3dulos-y-capacidades)
-[![Email](https://img.shields.io/badge/checks_email-45+-ffa14e?style=flat-square&labelColor=16141a)](#-m%C3%B3dulos-y-capacidades)
-[![Costo](https://img.shields.io/badge/APIs_de_pago-$0-34d399?style=flat-square&labelColor=16141a)](#-claves-de-api-opcionales)
-[![Local](https://img.shields.io/badge/arquitectura-100%25_local-34d399?style=flat-square&labelColor=16141a)](#-seguridad-y-privacidad)
+[![Módulos](https://img.shields.io/badge/m%C3%B3dulos-62+-38d9ff?style=flat-square&labelColor=0b111d)](#-m%C3%B3dulos-y-capacidades)
+[![Sitios](https://img.shields.io/badge/sitios_por_usuario-3.000+-38d9ff?style=flat-square&labelColor=0b111d)](#-m%C3%B3dulos-y-capacidades)
+[![Email](https://img.shields.io/badge/checks_email-45+-38d9ff?style=flat-square&labelColor=0b111d)](#-m%C3%B3dulos-y-capacidades)
+[![Costo](https://img.shields.io/badge/APIs_de_pago-$0-34d399?style=flat-square&labelColor=0b111d)](#-claves-de-api-opcionales)
+[![Local](https://img.shields.io/badge/arquitectura-100%25_local-34d399?style=flat-square&labelColor=0b111d)](#-seguridad-y-privacidad)
 
 <br>
 
-### ${\color{#ffa14e}\textsf{Investiga.\ Verifica.\ Demuestra.}}$
+### ${\color{#38d9ff}\textsf{Investiga.\ Verifica.\ Demuestra.}}$
 
 **Plataforma local de inteligencia de escritorio** que reúne **OSINT en +3.000 fuentes**, **Forense de Imágenes y Documentos**, **GEOINT y cronolocalización**, **análisis financiero FININT**, **matrices ACH de la CIA** y **grafos con Cadenas de Prueba** — corriendo 100 % en tu equipo y con **$0 en APIs de pago**.
 
@@ -202,7 +202,7 @@ Openint **funciona completamente sin ninguna clave**. Si añades claves opcional
 
 <div align="center">
 
-### ${\color{#ffa14e}\textsf{Hecho\ por\ letox4}}$
+### ${\color{#38d9ff}\textsf{Hecho\ por\ letox4}}$
 
 Si te sirve, deja una ⭐ en GitHub. Ayuda muchísimo.
 

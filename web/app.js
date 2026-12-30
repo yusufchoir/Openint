@@ -161,8 +161,8 @@ function initGraph() {
       { selector: 'node[verdict = "descartada"]', style: { "border-width": 2, "border-color": "#5a5048", "border-style": "dashed",
         opacity: 0.3, color: "#8a7f75" } },
       { selector: "node.folded", style: { "border-width": 5, "border-style": "double", "border-color": "#ffd166" } },
-      { selector: "node[?root]", style: { "border-width": 4, "border-color": "#ff7a1a", "font-weight": "bold", "font-size": 12,
-        color: "#ffb066", "underlay-color": "#ff7a1a", "underlay-opacity": 0.18, "underlay-padding": 10, "underlay-shape": "ellipse" } },
+      { selector: "node[?root]", style: { "border-width": 4, "border-color": "#00b4ff", "font-weight": "bold", "font-size": 12,
+        color: "#4de1ff", "underlay-color": "#00b4ff", "underlay-opacity": 0.18, "underlay-padding": 10, "underlay-shape": "ellipse" } },
       { selector: "node.scanning", style: { "border-width": 3, "border-color": "#ffd166", "border-style": "dashed" } },
       { selector: "node[?isGroup]", style: { shape: "round-rectangle", "background-color": "data(color)", "background-opacity": 0.07,
         "border-width": 1.5, "border-style": "dashed", "border-color": "data(color)", "border-opacity": 0.8, label: "data(short)",
@@ -170,14 +170,14 @@ function initGraph() {
         padding: 24, "compound-sizing-wrt-labels": "include", "underlay-opacity": 0 } },
       { selector: "node[?isGroup].grp-collapsed", style: { "background-opacity": 0.4, "border-style": "double", "border-width": 5,
         "text-valign": "bottom", "text-margin-y": 6, "font-size": 12 } },
-      { selector: "node:selected", style: { "border-width": 4, "border-color": "#ffa04d", "border-style": "solid",
-        "underlay-color": "#ff7a1a", "underlay-opacity": 0.3, "underlay-padding": 8 } },
+      { selector: "node:selected", style: { "border-width": 4, "border-color": "#4de1ff", "border-style": "solid",
+        "underlay-color": "#00b4ff", "underlay-opacity": 0.3, "underlay-padding": 8 } },
       { selector: "node[?isGroup]:selected", style: { "underlay-opacity": 0, "border-width": 3, "border-color": "data(color)", "background-opacity": 0.14 } },
       { selector: "edge", style: {
         width: 1.2, "line-color": "#3d2f22", "target-arrow-color": "#3d2f22", "target-arrow-shape": "triangle",
         "arrow-scale": 0.7, "curve-style": "bezier", label: "data(label)", "font-size": 8, color: "#c9a383",
         "text-rotation": "autorotate", "text-opacity": 0, "text-outline-color": "#0a0806", "text-outline-width": 2 } },
-      { selector: "edge.hl", style: { "line-color": "#ff7a1a", "target-arrow-color": "#ff7a1a", "text-opacity": 1, width: 2 } },
+      { selector: "edge.hl", style: { "line-color": "#00b4ff", "target-arrow-color": "#00b4ff", "text-opacity": 1, width: 2 } },
       { selector: ".faded", style: { opacity: 0.12 } },
       { selector: "edge.meta", style: { "line-style": "dashed", "line-color": "#6b4a2c", "target-arrow-color": "#6b4a2c", width: 1.6 } },
       { selector: ".type-hidden, .low-hidden, .fold-hidden", style: { display: "none" } },
@@ -1780,7 +1780,7 @@ function renderMap() {
     const pop = `<div class="map-pop"><b data-goto="${esc(ent.id)}">${esc(ent.label)}</b>
       <div class="muted small">${esc(typeInfo(ent.type).label)} · ${lat.toFixed(4)}, ${lon.toFixed(4)}</div>
       ${near.length ? `<ul>${near.slice(0, 40).map(([o, rel]) => `<li data-goto="${esc(o.id)}">${esc(short(o.label, 40))} <span class="muted small">${esc(rel)}</span></li>`).join("")}</ul>` : ""}</div>`;
-    L.circleMarker([lat, lon], { radius: 7 + Math.min(near.length, 8), color: "#ff7a1a", fillColor: color, fillOpacity: 0.7, weight: 2 })
+    L.circleMarker([lat, lon], { radius: 7 + Math.min(near.length, 8), color: "#00b4ff", fillColor: color, fillOpacity: 0.7, weight: 2 })
       .bindPopup(pop).bindTooltip(ent.label).on("click", () => select(ent.id)).addTo(mapLayer);
     n++;
   }
@@ -1989,27 +1989,27 @@ function buildReport() {
 
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Informe · ${esc(kase?.name || "Caso")}</title>
 <style>
-  :root { --acc: #e8650a; }
+  :root { --acc: #0284c7; }
   * { box-sizing: border-box; }
-  body { font: 13px/1.45 "Segoe UI", system-ui, sans-serif; color: #1d1712; margin: 0; background: #fff; }
+  body { font: 13px/1.45 "Segoe UI", system-ui, sans-serif; color: #0f172a; margin: 0; background: #fff; }
   .page { max-width: 980px; margin: 0 auto; padding: 32px 40px; }
   header { border-bottom: 3px solid var(--acc); padding-bottom: 12px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: flex-end; }
   header h1 { margin: 0; font-size: 24px; } header .brand { color: var(--acc); font-weight: 800; letter-spacing: 2px; font-size: 12px; }
-  h2 { font-size: 16px; color: var(--acc); border-bottom: 1px solid #eadfd5; padding-bottom: 4px; margin: 26px 0 10px; break-after: avoid; }
-  .muted { color: #8a7f75; } .small { font-size: 11px; } .ok { color: #1f9d55; font-weight: 600; }
+  h2 { font-size: 16px; color: var(--acc); border-bottom: 1px solid #dbeafe; padding-bottom: 4px; margin: 26px 0 10px; break-after: avoid; }
+  .muted { color: #64748b; } .small { font-size: 11px; } .ok { color: #1f9d55; font-weight: 600; }
   .facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; padding: 0; list-style: none; }
-  .facts li { background: #fff3e8; border: 1px solid #f5cfa9; border-radius: 12px; padding: 3px 10px; }
-  table { border-collapse: collapse; width: 100%; } td, th { text-align: left; vertical-align: top; padding: 4px 6px; border-bottom: 1px solid #f0e8e0; }
-  th { font-size: 11px; text-transform: uppercase; color: #8a7f75; } a { color: #b44d00; word-break: break-all; }
-  table.kv td:first-child { width: 32%; color: #6b6058; } table.kv { margin: 4px 0 0; font-size: 12px; }
-  .item { padding: 8px 10px; border: 1px solid #eadfd5; border-radius: 6px; margin-bottom: 8px; break-inside: avoid; }
+  .facts li { background: #ecfeff; border: 1px solid #bae6fd; border-radius: 12px; padding: 3px 10px; }
+  table { border-collapse: collapse; width: 100%; } td, th { text-align: left; vertical-align: top; padding: 4px 6px; border-bottom: 1px solid #e2e8f0; }
+  th { font-size: 11px; text-transform: uppercase; color: #64748b; } a { color: #0369a1; word-break: break-all; }
+  table.kv td:first-child { width: 32%; color: #475569; } table.kv { margin: 4px 0 0; font-size: 12px; }
+  .item { padding: 8px 10px; border: 1px solid #dbeafe; border-radius: 6px; margin-bottom: 8px; break-inside: avoid; }
   .item-h { display: flex; justify-content: space-between; gap: 10px; }
   .graph { width: 100%; border-radius: 6px; margin-top: 6px; }
-  .ai { background: #f7f3ef; border-left: 3px solid var(--acc); padding: 8px 12px; white-space: pre-wrap; }
+  .ai { background: #f0f9ff; border-left: 3px solid var(--acc); padding: 8px 12px; white-space: pre-wrap; }
   .notes { white-space: pre-wrap; background: #fafafa; border: 1px solid #eee; padding: 10px; border-radius: 6px; }
-  .toolbar { position: sticky; top: 0; background: #1d1712; padding: 8px 40px; display: flex; gap: 8px; justify-content: flex-end; }
+  .toolbar { position: sticky; top: 0; background: #0b111d; padding: 8px 40px; display: flex; gap: 8px; justify-content: flex-end; }
   .toolbar button { background: var(--acc); color: #fff; border: 0; padding: 7px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; }
-  .toolbar span { color: #c9b8a8; margin-right: auto; align-self: center; font-size: 12px; }
+  .toolbar span { color: #94a3b8; margin-right: auto; align-self: center; font-size: 12px; }
   @media print { .toolbar { display: none; } .page { padding: 0; } h2 { margin-top: 18px; } @page { margin: 16mm; } }
 </style></head><body>
 <div class="toolbar"><span>Revisa el informe y guárdalo como PDF desde el diálogo de impresión.</span><button onclick="window.print()">Guardar como PDF / Imprimir</button></div>
@@ -2357,8 +2357,8 @@ function drawFovCone(lat, lon, bearingDeg, fovDeg, distM) {
     pts.push([(lat2 * 180) / Math.PI, (lon2 * 180) / Math.PI]);
   }
   pts.push([lat, lon]);
-  const poly = L.polygon(pts, { color: "#ff7a1a", weight: 2.5, fillColor: "#ff7a1a", fillOpacity: 0.28 }).addTo(fovLayer);
-  L.circleMarker([lat, lon], { radius: 7, color: "#fff", weight: 2, fillColor: "#ff7a1a", fillOpacity: 1 })
+  const poly = L.polygon(pts, { color: "#00b4ff", weight: 2.5, fillColor: "#00b4ff", fillOpacity: 0.28 }).addTo(fovLayer);
+  L.circleMarker([lat, lon], { radius: 7, color: "#fff", weight: 2, fillColor: "#00b4ff", fillOpacity: 1 })
     .bindPopup(`<b>Cámara FOV</b><br>Rumbo ${bearingDeg}° · Apertura ${fovDeg}° · ${distM} m`)
     .addTo(fovLayer)
     .openPopup();

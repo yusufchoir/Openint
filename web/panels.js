@@ -196,7 +196,7 @@
         html += `<div class="muted">${days[dIdx]}</div>`;
         row.forEach((cnt, hIdx) => {
           const alpha = cnt > 0 ? Math.min(0.95, 0.22 + cnt * 0.18) : 0.05;
-          html += `<div class="hm-cell" style="background:rgba(255,122,26,${alpha})" title="${days[dIdx]} ${String(hIdx).padStart(2, "0")}:00 UTC — ${cnt} eventos"></div>`;
+          html += `<div class="hm-cell" style="background:rgba(0,180,255,${alpha})" title="${days[dIdx]} ${String(hIdx).padStart(2, "0")}:00 UTC — ${cnt} eventos"></div>`;
         });
       });
       html += "</div></div>";

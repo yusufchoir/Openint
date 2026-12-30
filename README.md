@@ -8,18 +8,18 @@
 
 <br>
 
-[![Python](https://img.shields.io/badge/Python-3.11+-ff6e14?style=for-the-badge&color=ff6e14&labelColor=0b0a0e&logo=python&logoColor=ffd08a)](https://www.python.org/)
-[![License](https://img.shields.io/badge/License-MIT-ff6e14?style=for-the-badge&labelColor=0b0a0e)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.11+-00b4ff?style=for-the-badge&color=00b4ff&labelColor=060a12&logo=python&logoColor=bae6fd)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-MIT-00b4ff?style=for-the-badge&labelColor=060a12)](LICENSE)
 
-[![Modules](https://img.shields.io/badge/modules-62+-ffa14e?style=flat-square&labelColor=16141a)](#-modules--capabilities)
-[![Sites](https://img.shields.io/badge/username_sites-3,000+-ffa14e?style=flat-square&labelColor=16141a)](#-modules--capabilities)
-[![Email](https://img.shields.io/badge/email_checks-45+-ffa14e?style=flat-square&labelColor=16141a)](#-modules--capabilities)
-[![Cost](https://img.shields.io/badge/paid_APIs_required-$0-34d399?style=flat-square&labelColor=16141a)](#-optional-api-keys)
-[![Local](https://img.shields.io/badge/architecture-100%25_local-34d399?style=flat-square&labelColor=16141a)](#-security--privacy)
+[![Modules](https://img.shields.io/badge/modules-62+-38d9ff?style=flat-square&labelColor=0b111d)](#-modules--capabilities)
+[![Sites](https://img.shields.io/badge/username_sites-3,000+-38d9ff?style=flat-square&labelColor=0b111d)](#-modules--capabilities)
+[![Email](https://img.shields.io/badge/email_checks-45+-38d9ff?style=flat-square&labelColor=0b111d)](#-modules--capabilities)
+[![Cost](https://img.shields.io/badge/paid_APIs_required-$0-34d399?style=flat-square&labelColor=0b111d)](#-optional-api-keys)
+[![Local](https://img.shields.io/badge/architecture-100%25_local-34d399?style=flat-square&labelColor=0b111d)](#-security--privacy)
 
 <br>
 
-### ${\color{#ffa14e}\textsf{Investigate.\ Verify.\ Prove.}}$
+### ${\color{#38d9ff}\textsf{Investigate.\ Verify.\ Prove.}}$
 
 **Local-first desktop intelligence workbench** combining **OSINT across 3,000+ sources**, **Image & Document Forensics**, **GEOINT chronolocation**, **FININT flow analysis**, **CIA ACH matrices** and **explainable proof-chain graphs** — running 100% on your machine with **$0 in paid APIs**.
 
@@ -202,7 +202,7 @@ Openint **works completely with zero API keys**. Adding optional keys in *Settin
 
 <div align="center">
 
-### ${\color{#ffa14e}\textsf{Built\ by\ letox4}}$
+### ${\color{#38d9ff}\textsf{Built\ by\ letox4}}$
 
 If Openint helps your work, leave a ⭐ — it makes a huge difference.
 
