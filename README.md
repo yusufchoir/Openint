@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.svg" alt="Openint 2.0" width="100%">
+<img src="docs/banner.png" alt="Openint 2.0" width="100%">
 
 <br>
 

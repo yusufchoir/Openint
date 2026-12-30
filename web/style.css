@@ -63,7 +63,7 @@ input::placeholder, textarea::placeholder { color: #6f6258; }
 .brand { display: flex; align-items: center; gap: 2px; font-family: var(--display); font-size: 19px; letter-spacing: 2px; white-space: nowrap; }
 .brand span { font-weight: 400; color: var(--text); }
 .brand b { font-weight: 700; color: var(--accent); text-shadow: 0 0 14px var(--glow); }
-.logo { width: 28px; height: 28px; margin-right: 8px; filter: drop-shadow(0 0 6px var(--glow)); }
+.logo { width: 28px; height: 28px; margin-right: 8px; filter: drop-shadow(0 0 6px rgba(0, 194, 255, .35)); }
 .case-bar { display: flex; gap: 6px; align-items: center; flex: 1; }
 .case-bar select { min-width: 240px; max-width: 380px; }
 .top-actions { display: flex; gap: 8px; }
@@ -111,7 +111,7 @@ input::placeholder, textarea::placeholder { color: #6f6258; }
 #cy { position: absolute; inset: 0; }
 .empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px; pointer-events: none; }
 .empty h2 { margin: 0 0 8px; font-family: var(--display); letter-spacing: 1px; color: var(--accent-hi); }
-.empty-logo { width: 88px; height: 88px; margin-bottom: 14px; opacity: .9; filter: drop-shadow(0 0 18px var(--glow)); animation: scan 4s ease-in-out infinite; }
+.empty-logo { width: 88px; height: 88px; margin-bottom: 14px; opacity: .9; filter: drop-shadow(0 0 18px rgba(0, 194, 255, .35)); animation: scan 4s ease-in-out infinite; }
 @keyframes scan { 50% { transform: rotate(90deg) scale(.94); opacity: .65; } }
 .empty p { max-width: 520px; margin: 4px 0; }
 .legend { position: absolute; left: 10px; bottom: 10px; display: flex; flex-wrap: wrap; gap: 5px; max-width: 70%; z-index: 2; }

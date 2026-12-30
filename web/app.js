@@ -298,7 +298,7 @@ function renderEmptyState() {
   if (!S.cases.length) {
     box.innerHTML = `
       <div class="empty-box">
-        <img class="empty-logo" src="favicon.svg" alt="">
+        <img class="empty-logo" src="favicon.png" alt="Openint">
         <h2>Bienvenido a Openint</h2>
         <p>Investigación OSINT de escritorio 100 % local. Correlaciona alias, emails, teléfonos, nombres, RUT, patentes, dominios, IPs y carteras cripto en un grafo interactivo con confianza explicable.</p>
         <div class="small muted">Prueba con un ejemplo o escribe tu objetivo a la izquierda:</div>
@@ -318,7 +318,7 @@ function renderEmptyState() {
   } else {
     box.innerHTML = `
       <div class="empty-box">
-        <img class="empty-logo" src="favicon.svg" alt="">
+        <img class="empty-logo" src="favicon.png" alt="Openint">
         <h2>Empieza la cacería</h2>
         <p>Escribe un usuario, email, teléfono, nombre completo, RUT, patente, dominio, IP, URL, hash o cartera de criptomonedas. El tipo se detecta solo.</p>
         <p class="muted small">Haz clic en un nodo para ver sus datos, doble clic para investigarlo, y pulsa <kbd class="kbd">Ctrl+K</kbd> para abrir la paleta de comandos.</p>
