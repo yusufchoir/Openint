@@ -116,10 +116,14 @@ async def ai_chat(case_id: int, message: str, history: list[dict] | None = None)
     if settings.key("ai"):
         headers["Authorization"] = f"Bearer {settings.key('ai')}"
 
-    sys_prompt = (
-        "Eres un analista OSINT experto. Responde en español de forma concisa citando los IDs de entidad relevantes.\n\n"
-        + _case_summary(case_id)
-    )
+    lang = settings.get("lang")
+    if lang == "id":
+        role_msg = "Kamu adalah analis OSINT ahli. Jawab secara ringkas dalam Bahasa Indonesia dengan menyebutkan ID entitas yang relevan.\n\n"
+    elif lang == "es":
+        role_msg = "Eres un analista OSINT experto. Responde en español de forma concisa citando los IDs de entidad relevantes.\n\n"
+    else:
+        role_msg = "You are an expert OSINT analyst. Respond concisely in English, citing the relevant entity IDs.\n\n"
+    sys_prompt = role_msg + _case_summary(case_id)
     msgs = [{"role": "system", "content": sys_prompt}]
     for h in (history or [])[-8:]:
         if isinstance(h, dict) and h.get("role") and h.get("content"):

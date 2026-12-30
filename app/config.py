@@ -73,7 +73,7 @@ DEFAULT_SETTINGS = {
     "include_nsfw": False,
     "username_timeout": 15,
     "max_pivot_entities": 25,
-    "lang": "es",
+    "lang": "en",
     "http_proxy": "",
     "tor_proxy": "socks5://127.0.0.1:9050",
     "use_tor": False,

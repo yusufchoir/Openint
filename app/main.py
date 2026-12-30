@@ -441,7 +441,7 @@ async def import_case(file: UploadFile = File(...)):
 @app.get("/")
 def index():
     html = (WEB_DIR / "index.html").read_text(encoding="utf-8")
-    for asset in ("app.js", "panels.js", "lab.js", "style.css", "i18n.js", "i18n-en.js", "favicon.png"):
+    for asset in ("app.js", "panels.js", "lab.js", "style.css", "i18n.js", "i18n-en.js", "i18n-id.js", "favicon.png"):
         version = int((WEB_DIR / asset).stat().st_mtime)
         html = html.replace(f'"{asset}"', f'"{asset}?v={version}"')
     meta_tag = f'  <meta name="osint-token" content="{SESSION_TOKEN}">\n</head>'

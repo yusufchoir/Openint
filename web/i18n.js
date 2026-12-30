@@ -1,32 +1,70 @@
 "use strict";
 
-// Traducción de la interfaz. El código y los módulos escriben en español; en inglés se traduce lo que se muestra
-// (texto del DOM, atributos, diálogos, etiquetas del grafo e informe) con el diccionario de i18n-en.js.
+// Multi-language UI translation engine.
+// Source strings in HTML/JS/modules are in Spanish; default UI language is English ("en"),
+// with Bahasa Indonesia ("id") selectable and automatic fallback to English so Spanish never leaks.
 const I18N = (() => {
-  const lang = localStorage.getItem("osint-lang") === "en" ? "en" : "es";
-  const locale = lang === "en" ? "en-US" : "es-CL";
-  const exact = new Map(), keys = new Map(), patterns = [];
+  const stored = localStorage.getItem("osint-lang");
+  const lang = stored === "id" ? "id" : "en";
+  const locale = lang === "id" ? "id-ID" : "en-US";
+  const registries = {};
+  let primary = null;
+  let fallback = null;
   const missing = new Set();
   const SPANISH = /[áéíóúñ¿¡]|\b(de|del|los|las|una|con|sin|para|que|por|sus|nodos?|cuentas?|buscar|investigar|caso)\b/i;
   const SKIP = "textarea, input, script, style, code, [data-notr], .det-title, .det-value, .leaflet-attribution-flag";
 
   const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  function compile(es, en) {
-    const parts = es.split("{}");
-    const re = new RegExp("^" + parts.map(escRe).join("(.+?)") + "$", "s");
-    patterns.push({ re, en, lit: parts.reduce((n, p) => n + p.length, 0) });
-  }
-  function load(dict) {
-    for (const [es, en] of Object.entries(dict.text || {})) (es.includes("{}") ? compile(es, en) : exact.set(es, en));
-    for (const [es, en] of Object.entries(dict.keys || {})) keys.set(es, en);
+
+  function compileDict(dict) {
+    const exact = new Map();
+    const keys = new Map();
+    const patterns = [];
+    for (const [es, target] of Object.entries(dict.text || {})) {
+      if (es.includes("{}")) {
+        const parts = es.split("{}");
+        const re = new RegExp("^" + parts.map(escRe).join("(.+?)") + "$", "s");
+        patterns.push({ re, en: target, lit: parts.reduce((n, p) => n + p.length, 0) });
+      } else {
+        exact.set(es, target);
+      }
+    }
+    for (const [es, target] of Object.entries(dict.keys || {})) {
+      keys.set(es, target);
+    }
     patterns.sort((a, b) => b.lit - a.lit);
+    return { exact, keys, patterns };
   }
 
-  function lookup(s) {
-    if (exact.has(s)) return exact.get(s);
+  function register(code, dict) {
+    registries[code] = dict;
+    primary = null;
+    fallback = null;
+  }
+
+  function load(dict) {
+    register("en", dict);
+  }
+
+  function ensureCompiled() {
+    if (!primary) {
+      const pDict = registries[lang] || registries.en || { text: {}, keys: {} };
+      primary = compileDict(pDict);
+    }
+    if (fallback === null && lang !== "en" && registries.en) {
+      fallback = compileDict(registries.en);
+    }
+  }
+
+  function lookupIn(bundle, s) {
+    if (!bundle) return null;
+    if (bundle.exact.has(s)) return bundle.exact.get(s);
     const low = s.charAt(0).toUpperCase() + s.slice(1);
-    if (low !== s && exact.has(low)) { const t = exact.get(low); return t.charAt(0).toLowerCase() + t.slice(1); }
-    if (keys.has(s)) return keys.get(s);
+    if (low !== s && bundle.exact.has(low)) {
+      const t = bundle.exact.get(low);
+      return t.charAt(0).toLowerCase() + t.slice(1);
+    }
+    if (bundle.keys.has(s)) return bundle.keys.get(s);
     return null;
   }
 
@@ -38,13 +76,16 @@ const I18N = (() => {
       if (t == null && SPANISH.test(v)) partial = true;
       return t ?? v;
     });
-    // un conector suelto («{} y {}») sólo se traduce si no deja trozos en español, que serían datos del usuario
     return partial && p.lit <= 4 ? null : out;
   }
 
   function trCore(s, depth = 0) {
-    const hit = lookup(s);
+    ensureCompiled();
+    let hit = lookupIn(primary, s);
     if (hit != null) return hit;
+    hit = lookupIn(fallback, s);
+    if (hit != null) return hit;
+
     if (/\s{2,}|\n/.test(s) && depth === 0) {
       const flat = trCore(s.replace(/\s+/g, " "), 1);
       if (flat != null) return flat;
@@ -53,18 +94,22 @@ const I18N = (() => {
       const t = trCore(s.slice(0, -1), depth + 1);
       if (t != null) return t + ":";
     }
-    for (const p of patterns) {
-      const m = s.match(p.re);
-      const out = m && fill(p, m, depth);
-      if (out != null) return out;
+
+    for (const bundle of [primary, fallback]) {
+      if (!bundle) continue;
+      for (const p of bundle.patterns) {
+        const m = s.match(p.re);
+        const out = m && fill(p, m, depth);
+        if (out != null) return out;
+      }
     }
+
     if (depth < 3) {
       for (const sep of [" · ", "\n", "; ", ", "]) {
         if (!s.includes(sep)) continue;
         const segs = s.split(sep);
         const out = segs.map((x) => (x.trim() ? trCore(x.trim(), depth + 1) ?? x : x));
         if (!out.some((x, i) => x !== segs[i])) continue;
-        // en listas con comas sólo vale si no queda nada en español (evita traducir frases a medias)
         if (sep === ", " && out.some((x, i) => x === segs[i] && SPANISH.test(x))) continue;
         return out.join(sep);
       }
@@ -72,9 +117,9 @@ const I18N = (() => {
     return null;
   }
 
-  /** Traduce un texto completo; conserva los espacios de los extremos. */
+  /** Translate full text while preserving leading/trailing whitespace. */
   function tr(text) {
-    if (lang === "es" || text == null) return text;
+    if (text == null) return text;
     const s = String(text);
     const core = s.trim();
     if (!core || !/[A-Za-zÁ-ú]/.test(core)) return s;
@@ -86,11 +131,13 @@ const I18N = (() => {
     return s.replace(core, out);
   }
 
-  /** Nombres de campos (la columna izquierda de las tablas de datos). */
+  /** Field names (left column of attribute tables). */
   function trKey(text) {
-    if (lang === "es") return text;
+    ensureCompiled();
     const core = String(text).trim();
-    return keys.has(core) ? keys.get(core) : tr(text);
+    if (primary.keys.has(core)) return primary.keys.get(core);
+    if (fallback && fallback.keys.has(core)) return fallback.keys.get(core);
+    return tr(text);
   }
 
   const isKeyCell = (el) => el && el.tagName === "TD" && !el.previousElementSibling && el.closest("table.attrs, table.kv");
@@ -113,13 +160,13 @@ const I18N = (() => {
   }
 
   function translateTree(root) {
-    if (lang === "es" || !root) return;
+    if (!root) return;
     translateNode(root);
   }
 
   function start() {
-    if (lang === "es") return;
-    document.documentElement.lang = "en";
+    ensureCompiled();
+    document.documentElement.lang = lang;
     document.title = tr(document.title);
     translateTree(document.body);
     new MutationObserver((muts) => {
@@ -140,28 +187,28 @@ const I18N = (() => {
     window.alert = (m) => a(multi(m));
   }
 
-  /** Traduce un documento HTML completo (el informe). */
+  /** Translate a complete HTML document (report). */
   function translateHtml(html) {
-    if (lang === "es") return html;
     const doc = new DOMParser().parseFromString(html, "text/html");
-    doc.documentElement.lang = "en";
+    doc.documentElement.lang = lang;
     doc.title = tr(doc.title);
     translateTree(doc.body);
     return "<!doctype html>" + doc.documentElement.outerHTML;
   }
 
   async function setLang(l) {
-    localStorage.setItem("osint-lang", l);
+    const next = l === "id" ? "id" : "en";
+    localStorage.setItem("osint-lang", next);
     try {
       const token = document.querySelector('meta[name="osint-token"]')?.content || "";
       await fetch("/api/settings", {
         method: "PUT",
         headers: { "Content-Type": "application/json", ...(token ? { "X-Osint-Token": token } : {}) },
-        body: JSON.stringify({ lang: l }),
+        body: JSON.stringify({ lang: next }),
       });
-    } catch { /* el idioma de la IA se sincroniza la próxima vez */ }
+    } catch { /* AI language syncs next time */ }
     location.reload();
   }
 
-  return { lang, locale, load, tr, trKey, translateTree, translateHtml, start, setLang, missing };
+  return { lang, locale, register, load, tr, trKey, translateTree, translateHtml, start, setLang, missing };
 })();

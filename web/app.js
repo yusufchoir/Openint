@@ -1910,8 +1910,8 @@ $("#pngBtn").addEventListener("click", () => {
   a.click();
 });
 $("#exportBtn").addEventListener("click", () => { if (S.caseId) window.location = `/api/cases/${S.caseId}/export`; });
-$("#langBtn").textContent = I18N.lang === "en" ? "🌐 Español" : "🌐 English";
-$("#langBtn").addEventListener("click", () => I18N.setLang(I18N.lang === "en" ? "es" : "en"));
+$("#langBtn").textContent = I18N.lang === "id" ? "🌐 English" : "🌐 Indonesia";
+$("#langBtn").addEventListener("click", () => I18N.setLang(I18N.lang === "id" ? "en" : "id"));
 
 // ---------------------------------------------------------------- informe
 const REPORT_SECTIONS = [
@@ -2222,7 +2222,7 @@ function buildCommandItems(query) {
     { label: "Encuadrar grafo", cat: "Grafo", kbd: "F", run: () => $("#fitBtn").click() },
     { label: "Reordenar grafo", cat: "Grafo", run: () => $("#layoutBtn").click() },
     { label: "Ajustes y claves API", cat: "Configuración", run: () => openSettings() },
-    { label: "Cambiar idioma (Español / English)", cat: "Configuración", run: () => $("#langBtn").click() },
+    { label: "Cambiar idioma (English / Bahasa Indonesia)", cat: "Configuración", run: () => $("#langBtn").click() },
     { label: "Atajos de teclado", cat: "Ayuda", kbd: "?", run: () => $("#shortcutsDlg").showModal() },
   ];
   if (S.jobs.size) {

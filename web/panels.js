@@ -525,7 +525,7 @@
     }
 
     $("#presetSelect")?.addEventListener("change", (e) => {
-      const txt = e.target.options[e.target.selectedIndex]?.text.replace(/^Alcance:\s*/i, "") || "Estándar";
+      const txt = e.target.options[e.target.selectedIndex]?.text.replace(/^(Alcance|Scope|Cakupan):\s*/i, "") || "Estándar";
       const badge = $("#presetBadge");
       if (badge) badge.textContent = txt;
     });

@@ -294,7 +294,9 @@ AI_SYSTEM = (
 
 
 def _ai_system() -> str:
-    return AI_SYSTEM.replace("{idioma}", "inglés" if settings.get("lang") == "en" else "español")
+    lang = settings.get("lang")
+    idioma = "indonesio" if lang == "id" else ("español" if lang == "es" else "inglés")
+    return AI_SYSTEM.replace("{idioma}", idioma)
 
 
 def _extract_json(text: str) -> dict:

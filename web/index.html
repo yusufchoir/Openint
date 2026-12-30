@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,7 +32,7 @@
     <button class="led-pill" id="sysStatusPill" title="Estado de módulos locales (clic para abrir Ajustes)"><span class="led" id="sysLedDot"></span><span id="sysLedText">Local</span></button>
     <button id="cmdBtn" class="ghost small" title="Búsqueda rápida y comandos (Ctrl+K)">⌘ Ctrl+K</button>
     <button id="helpBtn" class="ghost icon" title="Atajos de teclado (?)">?</button>
-    <button id="langBtn" class="ghost small" data-notr title="Idioma / Language"></button>
+    <button id="langBtn" class="ghost small" data-notr title="Language / Bahasa"></button>
     <button id="settingsBtn" class="small" title="Ajustes, red, IA y claves API">Ajustes</button>
   </div>
 </header>
@@ -361,6 +361,8 @@
 <script src="vendor/leaflet.js"></script>
 <script src="i18n.js"></script>
 <script src="i18n-en.js"></script>
+<script src="i18n-id.js"></script>
+<script>I18N.start();</script>
 <script src="panels.js"></script>
 <script src="lab.js"></script>
 <script src="app.js"></script>
