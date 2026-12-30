@@ -24,17 +24,9 @@
 **Local-first desktop intelligence workbench** combining **OSINT across 3,000+ sources**, **Image & Document Forensics**, **GEOINT chronolocation**, **FININT flow analysis**, **CIA ACH matrices** and **explainable proof-chain graphs** — running 100% on your machine with **$0 in paid APIs**.
 
 [**Quick Start**](#-quick-start) ·
-[**v2.0 Showcase**](#-v20-showcase) ·
 [**Modules**](#-modules--capabilities) ·
 [**CLI & MCP**](#-cli--mcp-server)
 
-</div>
-
-<br>
-
-<div align="center">
-<img src="docs/screenshots/v2/01_grafo_v2.png" alt="Openint 2.0 Investigation Graph" width="100%">
-<sub><i>Openint v2.0 live graph with confidence scoring and proof signals. Every screenshot uses a <b>100% fictional</b> subject and <code>.example</code> domains.</i></sub>
 </div>
 
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
@@ -51,43 +43,6 @@ Most OSINT scripts dump raw URLs and leave you guessing who is real and who is a
 | **GEOINT & Chronolocation** | Triangulate photos without EXIF via **OpenStreetMap Overpass** visual clues (*"pharmacy + metro + park within 180m"*), calculate exact time-of-day from shadows (**NOAA SunCalc**), verify **historical weather** (Open-Meteo), and project **camera FOV cones** onto the dark map. |
 | **Structured Intel (ACH & FININT)** | Built-in **CIA Analysis of Competing Hypotheses (ACH)** matrix, **FININT CSV flow analyzer** (triangulation cycles `A→B→C→A`, smurfing below threshold, pass-through mule hubs), Spanish-aware fuzzy entity resolution, temporal/spatial co-presence, and **Forensic ID Decoder** (Discord/X Snowflakes, UUIDv1 MAC address, MongoDB ObjectId, ULID, JWT). |
 | **Local AI, Datasets & OPSEC** | Cross-case FTS5 search, **DuckDB** gigabyte-scale local datasets, reverse image search (local multi-hash + 8 web engines + `Ctrl+V` clipboard paste), optional **Ollama** chat/copilot + **RapidOCR** + **faster-whisper**, **AES-256-GCM** encrypted case vaults (`.osintenc`), automated **Redaction Mode**, custom YARA-like rules, OpenTimestamps evidence vault, **CLI & MCP Server**. |
-
-<p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
-
-## v2.0 Showcase
-
-<table>
-  <tr>
-    <td width="50%">
-      <img src="docs/screenshots/v2/02_forense_imagen_manipulada.png" alt="Image Forensics ELA and Clone Detection"><br>
-      <b>Image Forensics Lab</b> · ELA heatmap, noise variance, Copy-Move clone detection, Photoshop/AI signatures &amp; hidden EOF bytes
-    </td>
-    <td width="50%">
-      <img src="docs/screenshots/v2/03_dossier_cadenas_prueba.png" alt="Proof Chain Dossier"><br>
-      <b>Proof-Chain Dossier</b> · shortest-path proof chains from root target to every confirmed account, location &amp; breach
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <img src="docs/screenshots/v2/05_finint_ciclos_pitufeo.png" alt="FININT Flow Analyzer"><br>
-      <b>FININT Flow Analyzer</b> · automatic triangulation cycles, smurfing under threshold &amp; pass-through mule detection from CSV
-    </td>
-    <td>
-      <img src="docs/screenshots/v2/06_geoint_mapa_fov.png" alt="GEOINT Camera FOV Cone"><br>
-      <b>GEOINT &amp; Chronolocation</b> · OpenStreetMap clue triangulation, NOAA solar shadows, historical weather &amp; camera FOV cones
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <img src="docs/screenshots/v2/04_decodificador_ids_uuid_mac.png" alt="Forensic ID Decoder"><br>
-      <b>Forensic ID &amp; Timestamp Decoder</b> · extracts millisecond UTC timestamps &amp; physical MAC addresses from Snowflakes, UUIDv1, ObjectId, ULID &amp; JWT
-    </td>
-    <td>
-      <img src="docs/screenshots/en/timeline.png" alt="Timeline and Activity Heatmap"><br>
-      <b>Timeline &amp; 7×24 Timezone Heatmap</b> · chronological history plus sleep-window estimation across platforms
-    </td>
-  </tr>
-</table>
 
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 

@@ -24,13 +24,6 @@
 
 </div>
 
-<br>
-
-<div align="center">
-<img src="docs/screenshots/v2/01_grafo_v2.png" alt="Openint 2.0 調査グラフ" width="100%">
-<sub><i>Openint v2.0 のライブ調査グラフ。すべてのスクリーンショットは架空の人物と <code>.example</code> ドメインを使用しています。</i></sub>
-</div>
-
 <p align="center"><img src="docs/divider.svg" width="100%" alt=""></p>
 
 ## 主な機能（v2.0）
